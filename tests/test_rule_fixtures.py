@@ -504,7 +504,7 @@ ALL_CASES: dict[str, Case] = {
     "AwsSolutions-L1": direct(
         "AwsSolutions-L1",
         "aws_lambda_function",
-        {"runtime": "python3.14"},
+        {"runtime": "python3.15"},
         {"runtime": "python3.9"},
     ),
     "AwsSolutions-LEX4": direct(
