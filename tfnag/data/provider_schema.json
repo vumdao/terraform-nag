@@ -6020,6 +6020,11 @@
                 "description_kind": "plain",
                 "optional": true
               },
+              "replicate_source_db_cluster": {
+                "type": "string",
+                "description_kind": "plain",
+                "optional": true
+              },
               "resource_id": {
                 "type": "string",
                 "description_kind": "plain",
@@ -17317,6 +17322,20 @@
               }
             },
             "block_types": {
+              "accelerator_config": {
+                "nesting_mode": "list",
+                "block": {
+                  "attributes": {
+                    "accelerator_memory_size": {
+                      "type": "number",
+                      "description_kind": "plain",
+                      "required": true
+                    }
+                  },
+                  "description_kind": "plain"
+                },
+                "max_items": 1
+              },
               "capacity_provider_config": {
                 "nesting_mode": "list",
                 "block": {
@@ -25663,6 +25682,21 @@
               },
               "main_route_table_id": {
                 "type": "string",
+                "description_kind": "plain",
+                "computed": true
+              },
+              "network_firewall_association": {
+                "type": [
+                  "list",
+                  [
+                    "object",
+                    {
+                      "firewall_arn": "string",
+                      "firewall_mode": "string",
+                      "firewall_onboarding_status": "string"
+                    }
+                  ]
+                ],
                 "description_kind": "plain",
                 "computed": true
               },
